@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 4.1)
+project(aoc2026)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_executable(
+    aoc2026
+
+    src/main.cpp
+    src/solver.cpp
+    src/days/day1.cpp
+)
+
+target_compile_options(aoc2026 PRIVATE /W4 /WX)
+target_include_directories(aoc2026 PRIVATE src/)
