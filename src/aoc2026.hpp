@@ -1,11 +1,16 @@
 #ifndef AOC2026_HPP
 #define AOC2026_HPP
 
+#include <algorithm>
+#include <cctype>
 #include <charconv>
 #include <cstddef>
 #include <cstdint>
 #include <print>
+#include <ranges>
+#include <string>
 #include <string_view>
+#include <unordered_map>
 
 namespace aoc2026 {
 using i8 = std::int8_t;
@@ -79,6 +84,33 @@ template<typename T>
         std::println("Couldn't parse ID from {}", s);
     }
     return num;
+}
+
+[[nodiscard]] inline auto trim(std::string s) noexcept -> std::string {
+    const auto ltrim = [](std::string& s) {
+        auto it = std::find_if(s.begin(), s.end(), [](const auto c) { return !std::isspace(c); });
+        s.erase(s.begin(), it);
+    };
+
+    const auto rtrim = [](std::string& s) {
+        auto it = std::find_if(s.rbegin(), s.rend(), [](const auto c) { return !std::isspace(c); });
+        s.erase(it.base(), s.end());
+    };
+
+    ltrim(s);
+    rtrim(s);
+    return s;
+}
+
+template<std::ranges::random_access_range R, typename Comp>
+[[nodiscard]] inline auto sorted(R&& r, Comp comp) noexcept -> R {
+    std::ranges::sort(r, comp);
+    return r;
+}
+
+template<typename K, typename V, std::ranges::input_range R, typename F>
+[[nodiscard]] inline auto group(R&& r, F f) noexcept -> std::unordered_map<K, V> {
+    return std::ranges::fold_left(std::forward<R>(r), std::unordered_map<K, V>{}, f);
 }
 } // namespace aoc2026
 

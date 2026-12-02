@@ -11,23 +11,29 @@ Solver::Solver(std::filesystem::path&& inputs_dir) : m_inputs_dir{std::move(inpu
 }
 
 auto Solver::solve(bool test) const noexcept -> void {
-    {
+    const auto time = [](i32 day, auto f) {
         const auto start = std::chrono::steady_clock::now();
-        solve_part1(test);
+        f();
         const auto end = std::chrono::steady_clock::now();
         const auto duration =
             std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
-        std::println("Completed part 1 in {} ns", duration);
-    }
 
-    {
-        const auto start = std::chrono::steady_clock::now();
-        solve_part2(test);
-        const auto end = std::chrono::steady_clock::now();
-        const auto duration =
-            std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
-        std::println("Completed part 2 in {} ns", duration);
-    }
+        if (duration < 1000) {
+            std::println("Completed day {} part 1 in {} ns", day, duration);
+        } else if (duration < 1000000) {
+            std::println(
+                "Completed day {} part 1 in {} us", day, static_cast<f32>(duration) / 1000.0f);
+        } else if (duration < 1000000000) {
+            std::println(
+                "Completed day {} part 1 in {} ms", day, static_cast<f32>(duration) / 1000000.0f);
+        } else if (duration < 1000000000000) {
+            std::println(
+                "Completed day {} part 1 in {} s", day, static_cast<f32>(duration) / 1000000000.0f);
+        }
+    };
+
+    time(get_day(), [test, this] { solve_part1(test); });
+    time(get_day(), [test, this] { solve_part2(test); });
 }
 
 auto Solver::get_text(bool test) const noexcept -> std::string {

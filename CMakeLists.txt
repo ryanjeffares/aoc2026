@@ -10,6 +10,7 @@ add_executable(
     src/main.cpp
     src/solver.cpp
     src/days/day1.cpp
+    src/days/day2.cpp
 )
 
 target_compile_options(aoc2026 PRIVATE /W4 /WX)
