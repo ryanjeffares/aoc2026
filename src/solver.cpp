@@ -43,12 +43,23 @@ auto Solver::get_text(bool test) const noexcept -> std::string {
     return string_stream.str();
 }
 
+#ifdef _cpp_lib_generator
 auto Solver::get_lines(bool test) const noexcept -> std::generator<const std::string&> {
     std::ifstream stream{get_path(test)};
     for (std::string line; std::getline(stream, line);) {
         co_yield line;
     }
 }
+#else
+auto Solver::get_lines(bool test) const noexcept -> std::vector<std::string> {
+    std::vector<std::string> v;
+    std::ifstream stream{get_path(test)};
+    for (std::string line; std::getline(stream, line);) {
+        v.push_back(std::move(line));
+    }
+    return v;
+}
+#endif
 
 auto Solver::get_all_lines(bool test) const noexcept -> std::vector<std::string> {
     std::vector<std::string> vec;

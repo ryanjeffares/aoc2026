@@ -4,7 +4,9 @@
 #include "aoc2026.hpp"
 
 #include <filesystem>
+#ifdef __cpp_lib_generator
 #include <generator>
+#endif
 #include <string>
 #include <vector>
 
@@ -22,7 +24,11 @@ protected:
     [[nodiscard]] virtual auto get_day() const noexcept -> i32 = 0;
 
     [[nodiscard]] auto get_text(bool test) const noexcept -> std::string;
+#ifdef _cpp_lib_generator
     [[nodiscard]] auto get_lines(bool test) const noexcept -> std::generator<const std::string&>;
+#else
+    [[nodiscard]] auto get_lines(bool test) const noexcept -> std::vector<std::string>;
+#endif
     [[nodiscard]] auto get_all_lines(bool test) const noexcept -> std::vector<std::string>;
 
 private:

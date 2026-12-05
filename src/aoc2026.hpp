@@ -105,7 +105,7 @@ template<typename T>
 template<std::ranges::random_access_range R, typename Comp>
 [[nodiscard]] inline auto sorted(R&& r, Comp comp) noexcept -> R {
     std::ranges::sort(r, comp);
-    return r;
+    return std::forward<R>(r);
 }
 
 template<typename K, typename V, std::ranges::input_range R, typename F>

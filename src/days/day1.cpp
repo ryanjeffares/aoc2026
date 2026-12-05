@@ -1,6 +1,5 @@
 #include "day1.hpp"
 
-#include <generator>
 #include <print>
 #include <ranges>
 #include <unordered_map>
@@ -15,7 +14,11 @@ struct Item {
     i32 count{};
 };
 
+#ifdef _cpp_lib_generator
 static auto get_pairs(std::generator<const std::string&> gen) noexcept -> std::vector<Item> {
+#else
+static auto get_pairs(std::vector<std::string> gen) noexcept -> std::vector<Item> {
+#endif
     return group<i32, i32>(
                std::move(gen),
                [](std::unordered_map<i32, i32>&& map, const std::string& s) {

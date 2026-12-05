@@ -13,5 +13,10 @@ add_executable(
     src/days/day2.cpp
 )
 
-target_compile_options(aoc2026 PRIVATE /W4 /WX)
+if (MSVC)
+    target_compile_options(aoc2026 PRIVATE /W4 /WX)
+else ()
+    target_compile_options(aoc2026 PRIVATE -Wall -Wextra -Wpedantic -Werror -Wconversion)
+endif ()
+
 target_include_directories(aoc2026 PRIVATE src/)
