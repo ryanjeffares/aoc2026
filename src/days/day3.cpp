@@ -1,5 +1,4 @@
 #include "day3.hpp"
-#include <algorithm>
 
 namespace aoc2026 {
 Day3::Day3(std::filesystem::path&& inputs_dir) : Solver{std::move(inputs_dir)} {
