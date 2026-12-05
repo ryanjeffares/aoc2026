@@ -1,4 +1,5 @@
 #include "day2.hpp"
+
 #include <algorithm>
 #include <print>
 #include <string_view>
@@ -54,15 +55,6 @@ auto Day2::solve_part1(bool test) const noexcept -> void {
 }
 
 auto Day2::solve_part2(bool test) const noexcept -> void {
-    std::println("{}", sorted(trim(get_text(test)), [](const auto l, const auto r) {
-                     if (l == 'r') {
-                         return true;
-                     }
-                     if (r == 'r') {
-                         return false;
-                     }
-                     return char_to_colour(l) > char_to_colour(r);
-                 }));
     std::println("{}", get_distance(sorted(trim(get_text(test)), [](const auto l, const auto r) {
                      if (l == 'r') {
                          return true;

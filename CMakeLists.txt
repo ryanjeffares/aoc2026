@@ -11,6 +11,7 @@ add_executable(
     src/solver.cpp
     src/days/day1.cpp
     src/days/day2.cpp
+    src/days/day3.cpp
 )
 
 if (MSVC)
