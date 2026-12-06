@@ -12,24 +12,21 @@ Day4::Day4(std::filesystem::path&& inputs_dir) : Solver{std::move(inputs_dir)} {
 }
 
 static auto substrings_match(const std::vector<std::string_view>& strs) noexcept -> bool {
-    const auto len =
-        std::ranges::max(strs | std::views::transform([](const auto& s) { return s.size(); }));
-
-    for (auto i = 0_uz; i < len; i++) {
-        const auto chars = strs | std::views::transform([i](const auto& s) {
-                               if (i >= s.size()) {
-                                   return '?';
-                               } else {
-                                   return s[i];
-                               }
-                           }) |
-                           std::ranges::to<std::set>();
-        if (chars.size() > 2 || (chars.size() >= 2 && !chars.contains('?'))) {
-            return false;
-        }
-    }
-
-    return true;
+    return std::ranges::all_of(
+        std::views::iota(0_uz, std::ranges::max(strs | std::views::transform([](const auto& s) {
+                                                    return s.size();
+                                                }))),
+        [&strs](const auto i) {
+            return [](const std::set<char>& set) -> bool {
+                return set.size() == 1 || (set.size() == 2 && set.contains('?'));
+            }(strs | std::views::transform([i](const auto& s) {
+                       if (i >= s.size()) {
+                           return '?';
+                       } else {
+                           return s[i];
+                       }
+                   }) | std::ranges::to<std::set>());
+        });
 }
 
 static auto shortest_repeating_substring(std::string_view s) noexcept -> usize {
@@ -48,13 +45,10 @@ static auto shortest_repeating_substring(std::string_view s) noexcept -> usize {
 }
 
 auto Day4::solve_part1(bool test) const noexcept -> void {
-    auto total = 0_uz;
-
-    for (const auto& line : get_lines(test)) {
-        total += shortest_repeating_substring(line);
-    }
-
-    std::println("{}", total);
+    std::println(
+        "{}", std::ranges::fold_left(get_lines(test), 0_uz, [](const auto count, const auto& line) {
+            return count + shortest_repeating_substring(line);
+        }));
 }
 
 auto Day4::solve_part2(bool test) const noexcept -> void {

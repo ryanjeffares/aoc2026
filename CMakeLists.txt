@@ -13,6 +13,7 @@ add_executable(
     src/days/day2.cpp
     src/days/day3.cpp
     src/days/day4.cpp
+    src/days/day5.cpp
 )
 
 if (MSVC)

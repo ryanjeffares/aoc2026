@@ -8,8 +8,8 @@ auto Day3::solve_part1(bool test) const noexcept -> void {
     const auto grid = get_all_lines(test);
     const auto width = grid[0].size();
     const auto height = grid.size();
-
     const auto in_range = [&](usize x, usize y) -> bool { return x < width && y < height; };
+
     auto count = 0;
 
     for (auto y = 0_uz; y < height; y++) {
