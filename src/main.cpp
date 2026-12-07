@@ -6,6 +6,7 @@
 #include "days/day4.hpp"
 #include "days/day5.hpp"
 #include "days/day6.hpp"
+#include "days/day7.hpp"
 #include "solver.hpp"
 
 #include <algorithm>
@@ -39,13 +40,14 @@ auto main(aoc2026::i32 argc, const char** argv) -> aoc2026::i32 {
     }
 
     const auto inputs_dir = argv[1];
-    const std::array<std::unique_ptr<aoc2026::Solver>, 6> solvers{
+    const std::array<std::unique_ptr<aoc2026::Solver>, 7> solvers{
         std::make_unique<aoc2026::Day1>(inputs_dir),
         std::make_unique<aoc2026::Day2>(inputs_dir),
         std::make_unique<aoc2026::Day3>(inputs_dir),
         std::make_unique<aoc2026::Day4>(inputs_dir),
         std::make_unique<aoc2026::Day5>(inputs_dir),
         std::make_unique<aoc2026::Day6>(inputs_dir),
+        std::make_unique<aoc2026::Day7>(inputs_dir),
     };
 
     const auto test = argc == 4;
