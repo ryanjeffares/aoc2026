@@ -11,7 +11,7 @@ Solver::Solver(std::filesystem::path&& inputs_dir) : m_inputs_dir{std::move(inpu
 }
 
 auto Solver::solve(bool test) const noexcept -> void {
-    const auto time = [](i32 day, auto f) {
+    const auto time = [](i32 day, i32 part, auto f) {
         const auto start = std::chrono::steady_clock::now();
         f();
         const auto end = std::chrono::steady_clock::now();
@@ -19,21 +19,30 @@ auto Solver::solve(bool test) const noexcept -> void {
             std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
 
         if (duration < 1000) {
-            std::println("Completed day {} part 1 in {} ns", day, duration);
+            std::println("Completed day {} part {} in {} ns", day, part, duration);
         } else if (duration < 1000000) {
             std::println(
-                "Completed day {} part 1 in {} us", day, static_cast<f32>(duration) / 1000.0f);
+                "Completed day {} part {} in {} us",
+                day,
+                part,
+                static_cast<f32>(duration) / 1000.0f);
         } else if (duration < 1000000000) {
             std::println(
-                "Completed day {} part 1 in {} ms", day, static_cast<f32>(duration) / 1000000.0f);
+                "Completed day {} part {} in {} ms",
+                day,
+                part,
+                static_cast<f32>(duration) / 1000000.0f);
         } else if (duration < 1000000000000) {
             std::println(
-                "Completed day {} part 1 in {} s", day, static_cast<f32>(duration) / 1000000000.0f);
+                "Completed day {} part {} in {} s",
+                day,
+                part,
+                static_cast<f32>(duration) / 1000000000.0f);
         }
     };
 
-    time(get_day(), [test, this] { solve_part1(test); });
-    time(get_day(), [test, this] { solve_part2(test); });
+    time(get_day(), 1, [test, this] { solve_part1(test); });
+    time(get_day(), 2, [test, this] { solve_part2(test); });
 }
 
 auto Solver::get_text(bool test) const noexcept -> std::string {
@@ -43,7 +52,7 @@ auto Solver::get_text(bool test) const noexcept -> std::string {
     return string_stream.str();
 }
 
-#ifdef _cpp_lib_generator
+#ifdef __cpp_lib_generator
 auto Solver::get_lines(bool test) const noexcept -> std::generator<const std::string&> {
     std::ifstream stream{get_path(test)};
     for (std::string line; std::getline(stream, line);) {

@@ -14,7 +14,7 @@ struct Item {
     i32 count{};
 };
 
-#ifdef _cpp_lib_generator
+#ifdef __cpp_lib_generator
 static auto get_pairs(std::generator<const std::string&> gen) noexcept -> std::vector<Item> {
 #else
 static auto get_pairs(std::vector<std::string> gen) noexcept -> std::vector<Item> {
